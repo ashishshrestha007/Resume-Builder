@@ -4,6 +4,7 @@ frontend : html css js
 backend : node js with express
 dbsqlite : database
 sano vayara dbsqllite if thulo banuni ho vaya mysql
+Authentication Type: Session based AUthentication
 
 user : registe 
 
@@ -12,6 +13,7 @@ node server.js to run server
 npm install
 
 dbsqlite 
+
 
 
 

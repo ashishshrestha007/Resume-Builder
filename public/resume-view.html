@@ -4,134 +4,619 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resume Preview — ResumeForge</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <style>
+/* Base UI Styles */
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#f0f1f3;min-height:100vh}
 
-.action-bar{background:#ffffff;border-bottom:1px solid #e5e7eb;padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.action-left{display:flex;align-items:center;gap:12px}
-.action-left h2{font-size:15px;font-weight:700;color:#111827;display:flex;align-items:center;gap:8px}
-.action-left h2 i{width:17px;height:17px;color:#6366f1}
-.action-right{display:flex;gap:10px}
-.btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.action-bar{background:#ffffff;border-bottom:1px solid #e5e7eb;padding:0 28px;height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+.action-left{display:flex;align-items:center;gap:16px}
+.action-left h2{font-size:16px;font-weight:700;color:#111827;display:flex;align-items:center;gap:8px;border-left:1px solid #e5e7eb;padding-left:16px}
+.action-left h2 i{width:18px;height:18px;color:#6366f1}
+.action-right{display:flex;gap:12px;align-items:center}
+
+.template-controls{display:flex;gap:6px;background:#f8fafc;padding:4px;border-radius:12px;border:1px solid #e2e8f0;margin-right:12px}
+.tpl-btn{padding:8px 12px;font-size:13px;font-weight:600;border:none;background:transparent;color:#64748b;border-radius:8px;cursor:pointer;transition:all .2s;}
+.tpl-btn:hover{color:#0f172a}
+.tpl-btn.active{background:white;color:#4f46e5;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+
+.btn{padding:10px 18px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn i{width:16px;height:16px}
 .btn-ghost{background:#fff;color:#6b7280;border:1px solid #e5e7eb}
-.btn-ghost:hover{background:#f9fafb}
+.btn-ghost:hover{background:#f9fafb;color:#111827}
 .btn-edit{background:#eff6ff;color:#3b82f6;border:1px solid #bfdbfe}
 .btn-edit:hover{background:#dbeafe}
 .btn-print{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 16px rgba(99,102,241,0.2)}
 .btn-print:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(99,102,241,0.3)}
 
-.resume-wrapper{max-width:8.5in;margin:28px auto;background:#fff;box-shadow:0 2px 20px rgba(0,0,0,0.08);border-radius:4px;overflow:hidden;border:1px solid #e5e7eb}
+.resume-wrapper{width:8.5in;min-height:11in;margin:32px auto 60px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,0.08);overflow:hidden;border:1px solid #e5e7eb;transition:all 0.3s ease}
 
-/* Resume Styles — exact match to original template */
-.resume{font-family:'Calibri','Arial',sans-serif;font-size:10pt;line-height:1.25;color:#000;padding:.35in}
-.resume .header{text-align:center;margin-bottom:12px;border-bottom:2px solid #000;padding-bottom:10px}
-.resume .name{font-size:22pt;font-weight:bold;letter-spacing:1px;margin-bottom:5px;text-transform:uppercase}
-.resume .title{font-size:11pt;font-weight:600;color:#333;margin-bottom:6px}
-.resume .contact-info{font-size:9.5pt;line-height:1.4}
-.resume .contact-info a{color:#000;text-decoration:none}
-.resume .contact-info span{margin:0 5px}
-.resume .section{margin-bottom:10px}
-.resume .section-title{font-size:11pt;font-weight:bold;text-transform:uppercase;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:6px;letter-spacing:.5px}
-.resume .summary{text-align:justify;line-height:1.3}
-.resume .experience-item{margin-bottom:10px;page-break-inside:avoid}
-.resume .experience-header{display:flex;justify-content:space-between;margin-bottom:4px}
-.resume .company-title{font-weight:bold;font-size:10.5pt}
-.resume .position{font-style:italic;font-size:9.5pt;margin-top:1px}
-.resume .duration{font-size:9.5pt;color:#333;text-align:right}
-.resume .location{font-size:9.5pt;color:#333;text-align:right;margin-top:1px}
-.resume .responsibilities{margin-left:16px;margin-top:4px}
-.resume .responsibilities li{margin-bottom:2px;line-height:1.25}
-.resume .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.resume .skill-category{margin-bottom:4px}
-.resume .skill-category strong{font-weight:bold;display:inline-block;min-width:120px}
-.resume .project-item{margin-bottom:8px;page-break-inside:avoid}
-.resume .project-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-.resume .project-title{font-weight:bold;font-size:10pt}
-.resume .project-tech{font-size:9pt;color:#333;font-style:italic}
-.resume .project-link{font-size:9pt;color:#0066cc;text-decoration:none;margin-left:8px}
-.resume .project-link:hover{text-decoration:underline}
-.resume .project-description{margin-left:16px}
-.resume .project-description li{margin-bottom:2px;line-height:1.25}
-.resume .cert-list{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.resume .cert-item{font-size:9.5pt}
-
+/* Base Resume Styles (Common elements) */
+.resume{font-size:10pt;line-height:1.4;color:#111827;}
+.resume a{color:inherit;text-decoration:none}
+.resume ul{list-style:disc;margin-left:18px}
+.resume li{margin-bottom:4px}
 .loading-page{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;color:#9ca3af;gap:14px}
 .loading-page i{width:32px;height:32px;color:#6366f1;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+
+/* ========================================= */
+/* T1: CLASSIC MINIMAL (Screenshot 1)         */
+/* ========================================= */
+.tpl-classic{font-family:'Arial',sans-serif;padding:.5in}
+.tpl-classic .header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.tpl-classic .name{font-size:26pt;font-weight:900;letter-spacing:-0.5px;color:#111827}
+.tpl-classic .contact-info{text-align:right;font-size:9.5pt;font-weight:600;color:#374151;line-height:1.5;max-width:300px}
+.tpl-classic .contact-bullet{margin:0 4px}
+.tpl-classic .summary{font-size:10pt;margin-bottom:24px;font-weight:600;color:#374151;line-height:1.5}
+.tpl-classic .section-title{font-size:14pt;font-weight:800;border-bottom:2px solid #111827;padding-bottom:2px;margin-bottom:12px;margin-top:20px;display:flex;align-items:center;gap:16px}
+.tpl-classic .section-line{flex:1;height:2px;background:#111827}
+.tpl-classic .skills-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.tpl-classic .skill-item{font-weight:700;margin-bottom:4px;color:#4b5563}
+.tpl-classic .exp-item{margin-bottom:16px}
+.tpl-classic .exp-header{display:flex;justify-content:space-between;margin-bottom:4px;align-items:flex-end}
+.tpl-classic .exp-title{font-weight:800;font-size:11pt;color:#111827}
+.tpl-classic .exp-company{font-size:10pt;font-weight:700;color:#4b5563}
+.tpl-classic .exp-date{font-style:italic;font-weight:700;font-size:10pt}
+
+
+/* ========================================= */
+/* T2: MODERN SPLIT (Screenshot 2)           */
+/* ========================================= */
+.tpl-modern{font-family:'Inter',sans-serif;}
+.tpl-modern .header{background-color:#E5E7EB;padding:.4in .5in;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #cbd5e1}
+.tpl-modern .header-left{display:flex;align-items:center;gap:24px}
+.tpl-modern .avatar{width:80px;height:80px;background:#9ca3af;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;letter-spacing:1px}
+.tpl-modern .name{font-size:28pt;font-weight:900;letter-spacing:-1px;color:#374151;line-height:1}
+.tpl-modern .title{font-size:12pt;font-weight:600;color:#64748b;margin-top:8px}
+.tpl-modern .contact-info{text-align:right;font-size:9pt;font-weight:600;color:#475569;line-height:1.6}
+.tpl-modern .summary{padding:16px .5in;font-size:9.5pt;color:#4b5563;font-weight:500;border-bottom:1px solid #d1d5db;background:#f8fafc}
+.tpl-modern .body-split{display:flex;padding:0 .5in .5in}
+.tpl-modern .col-left{width:32%;padding-right:24px;border-right:1px solid #d1d5db;padding-top:24px}
+.tpl-modern .col-right{width:68%;padding-left:24px;padding-top:24px}
+.tpl-modern .section-title{font-size:14pt;font-weight:800;color:#374151;margin-bottom:16px;margin-top:24px;font-family:'Playfair Display',serif}
+.tpl-modern .section-title:first-child{margin-top:0}
+.tpl-modern .skill-item{margin-bottom:8px;font-weight:600;color:#64748b;font-size:9.5pt}
+.tpl-modern .exp-item{margin-bottom:20px}
+.tpl-modern .exp-title{font-weight:800;font-size:10.5pt;background:#e2e8f0;display:inline-block;padding:2px 8px;border-radius:4px;color:#334155;margin-bottom:4px}
+.tpl-modern .exp-meta{font-size:9pt;font-weight:700;color:#64748b;margin-bottom:8px;font-style:italic}
+.tpl-modern .exp-desc{font-size:9.5pt;color:#475569}
+
+
+/* ========================================= */
+/* T3: GREEN SIDEBAR (Screenshot 3)          */
+/* ========================================= */
+.tpl-green{font-family:'Inter',sans-serif;display:flex;min-height:11in}
+.tpl-green .sidebar{width:30%;background:#4d7c30;color:white;padding:.4in .25in;display:flex;flex-direction:column}
+.tpl-green .main{width:70%;background:white;padding:.4in .4in}
+.tpl-green .avatar{width:90px;height:90px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:white;margin-bottom:24px;border:2px solid rgba(255,255,255,0.4)}
+.tpl-green .name{font-size:24pt;font-weight:700;line-height:1.1;margin-bottom:20px;font-family:'Playfair Display',serif}
+.tpl-green .contact-info{font-size:9pt;opacity:0.9;line-height:1.8;margin-bottom:40px}
+.tpl-green .sb-section-title{background:rgba(0,0,0,0.15);padding:6px 12px;font-weight:700;font-size:11pt;margin-bottom:16px;border-left:3px solid white;margin-left:-.25in;padding-left:calc(.25in - 3px);margin-top:24px}
+.tpl-green .skill-item{margin-bottom:6px;font-size:9pt;font-weight:500;opacity:0.9}
+.tpl-green .summary-text{font-size:10pt;color:#1e293b;font-weight:600;margin-bottom:32px;line-height:1.6}
+.tpl-green .section-title{font-size:16pt;font-weight:800;color:#2f4f1c;border-bottom:1.5px solid #4d7c30;padding-bottom:4px;margin-bottom:16px;margin-top:32px}
+.tpl-green .section-title:first-child{margin-top:0}
+.tpl-green .exp-item{margin-bottom:24px}
+.tpl-green .exp-header{display:flex;justify-content:space-between;margin-bottom:4px}
+.tpl-green .exp-title{font-weight:800;font-size:11pt;color:#1e293b}
+.tpl-green .exp-company{font-size:10pt;color:#475569;font-weight:600;font-style:italic}
+.tpl-green .exp-date{font-size:9.5pt;color:#64748b;font-weight:600}
+.tpl-green .exp-desc{font-size:9.5pt;color:#334155;margin-top:6px}
+
+
+/* ========================================= */
+/* T4: ORANGE HEADER (Screenshot 4)          */
+/* ========================================= */
+.tpl-orange{font-family:'Arial',sans-serif}
+.tpl-orange .header{background-color:#c25e28;color:white;padding:.4in .5in;display:flex;justify-content:space-between;align-items:center}
+.tpl-orange .header-left{display:flex;align-items:center;gap:20px}
+.tpl-orange .avatar{width:70px;height:70px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;border:2px solid rgba(255,255,255,0.3)}
+.tpl-orange .name{font-size:26pt;font-weight:800;letter-spacing:-0.5px}
+.tpl-orange .contact-info{text-align:right;font-size:9pt;opacity:0.9;line-height:1.6}
+.tpl-orange .body-split{display:flex;padding:0;min-height:9in}
+.tpl-orange .col-left{width:65%;padding:.4in .3in .4in .5in;background:white}
+.tpl-orange .col-right{width:35%;background-color:#f1f5f9;padding:.4in .5in .4in .3in;border-left:1px solid #e2e8f0}
+.tpl-orange .summary{font-size:9.5pt;color:#334155;font-weight:600;line-height:1.5;margin-bottom:32px}
+.tpl-orange .section-title{font-size:14pt;font-weight:800;color:#c25e28;margin-bottom:16px;margin-top:24px}
+.tpl-orange .section-title:first-child{margin-top:0}
+.tpl-orange .exp-item{margin-bottom:20px}
+.tpl-orange .exp-header{display:flex;justify-content:space-between;align-items:baseline}
+.tpl-orange .exp-title{font-weight:800;font-size:10.5pt;color:#1e293b}
+.tpl-orange .exp-meta{font-size:9.5pt;font-weight:700;color:#64748b;margin-bottom:6px}
+.tpl-orange .exp-date{font-size:9.5pt;font-weight:700;color:#0f172a}
+.tpl-orange .exp-desc{font-size:9.5pt;color:#334155}
+.tpl-orange .skill-item{margin-bottom:10px;font-size:9.5pt;color:#475569;font-weight:600;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+
+
+/* ========================================= */
+/* T5: PURPLE EXECUTIVE (Screenshot 5)       */
+/* ========================================= */
+.tpl-purple{font-family:'Inter',sans-serif}
+.tpl-purple .header{background-color:#3b2d60;color:white;padding:.6in .5in;margin-bottom:32px}
+.tpl-purple .name{font-size:32pt;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.tpl-purple .contact-info{font-size:9.5pt;opacity:0.8;display:flex;gap:12px;margin-bottom:24px}
+.tpl-purple .summary{font-size:10pt;opacity:0.9;line-height:1.6;max-width:85%}
+.tpl-purple .main-content{padding:0 .5in .5in}
+.tpl-purple .section-title{font-size:15pt;font-weight:800;color:#3b2d60;margin-bottom:16px;margin-top:24px}
+.tpl-purple .skills-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-bottom:32px}
+.tpl-purple .skill-item{font-weight:600;font-size:9.5pt;color:#475569;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.tpl-purple .skill-item::before{content:'';width:4px;height:4px;background:#3b2d60;border-radius:50%}
+.tpl-purple .exp-item{margin-bottom:24px}
+.tpl-purple .exp-header{display:flex;justify-content:space-between;align-items:baseline}
+.tpl-purple .exp-title{font-weight:800;font-size:11pt;color:#1e293b}
+.tpl-purple .exp-meta{font-size:10pt;font-weight:600;color:#64748b;font-style:italic;margin-bottom:6px}
+.tpl-purple .exp-date{font-size:9.5pt;font-weight:700;color:#475569}
+.tpl-purple .exp-desc{font-size:9.5pt;color:#334155;margin-left:16px}
+.tpl-purple .exp-desc li{margin-bottom:4px}
+
+
+/* Print Rules */
 @media print{
   .action-bar{display:none!important}
   body{background:#fff;margin:0;padding:0}
-  .resume-wrapper{margin:0;box-shadow:none;border-radius:0;border:none}
-  .resume{padding:.35in}
-  .resume .section{page-break-inside:avoid}
-  .resume a{color:#000;text-decoration:none}
-  .resume .project-link{color:#333}
-  @page{size:A4;margin:.35in}
+  .resume-wrapper{margin:0;box-shadow:none;border-radius:0;border:none;width:100%;min-height:auto}
+  @page{margin:0;size:A4}
+  /* Force background colors to print */
+  .tpl-modern .header, .tpl-modern .summary, .tpl-modern .exp-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tpl-green .sidebar, .tpl-green .sb-section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tpl-orange .header, .tpl-orange .col-right { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tpl-purple .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .avatar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
 </head>
 <body>
+
 <div class="action-bar">
   <div class="action-left">
     <button class="btn btn-ghost" onclick="location.href='/dashboard'"><i data-lucide="arrow-left"></i> Dashboard</button>
     <h2><i data-lucide="eye"></i> Resume Preview</h2>
   </div>
+  
   <div class="action-right">
-    <button class="btn btn-edit" id="editBtn"><i data-lucide="pencil"></i> Edit</button>
-    <button class="btn btn-print" onclick="window.print()"><i data-lucide="printer"></i> Print / Save PDF</button>
+    <div class="template-controls" id="templateBtns"></div>
+    <button class="btn btn-edit" id="editBtn"><i data-lucide="pencil"></i> Edit Details</button>
+    <button class="btn btn-print" onclick="window.print()"><i data-lucide="printer"></i> Download PDF</button>
   </div>
 </div>
-<div id="content"><div class="loading-page"><i data-lucide="loader-2"></i><span>Loading resume...</span></div></div>
+
+<div id="content">
+  <div class="loading-page"><i data-lucide="loader-2"></i><span>Generating layout...</span></div>
+</div>
+
 <script>
 lucide.createIcons();
-const resumeId=location.pathname.split('/').pop();
-function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+const resumeId = location.pathname.split('/').pop();
+
+let currentResumeData = null;
+let currentTemplate = 'classic';
+
+const templates = [
+  { id: 'classic', label: 'Corporate Classic' },
+  { id: 'modern', label: 'Tech Minimalist' },
+  { id: 'green', label: 'Creative Sidebar' },
+  { id: 'orange', label: 'Startup Bold' },
+  { id: 'purple', label: 'Executive Signature' }
+];
+
+function esc(s){
+  if(!s) return '';
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function getInitials(name) {
+  if (!name) return 'U';
+  const parts = name.trim().split(' ').filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+  return name.substring(0, 2).toUpperCase();
+}
+
+function renderToolbar() {
+  const container = document.getElementById('templateBtns');
+  container.innerHTML = templates.map(t => `
+    <button class="tpl-btn ${currentTemplate === t.id ? 'active' : ''}" onclick="switchTemplate('${t.id}')">
+      ${t.label}
+    </button>
+  `).join('');
+}
+
+function switchTemplate(id) {
+  currentTemplate = id;
+  renderToolbar();
+  if (currentResumeData) {
+    applyTemplate(currentResumeData);
+  }
+}
 
 async function loadResume(){
   try{
-    const r=await fetch('/api/resumes/'+resumeId);const d=await r.json();
-    if(!d.resume){document.getElementById('content').innerHTML='<div class="loading-page"><span style="color:#ef4444">Resume not found</span></div>';return}
-    document.getElementById('editBtn').onclick=()=>location.href='/resume-form?id='+resumeId;
-    renderResume(d.resume.data);
-  }catch(e){document.getElementById('content').innerHTML='<div class="loading-page"><span style="color:#ef4444">Failed to load</span></div>'}
+    const r = await fetch('/api/resumes/' + resumeId);
+    const d = await r.json();
+    if(!d.resume){
+      document.getElementById('content').innerHTML='<div class="loading-page"><span style="color:#ef4444">Resume not found</span></div>';
+      return;
+    }
+    document.getElementById('editBtn').onclick = () => location.href='/resume-form?id='+resumeId;
+    
+    currentResumeData = d.resume.data;
+    renderToolbar();
+    applyTemplate(currentResumeData);
+  }catch(e){
+    document.getElementById('content').innerHTML='<div class="loading-page"><span style="color:#ef4444">Failed to load</span></div>';
+  }
 }
 
-function renderResume(data){
-  const p=data.personalInfo||{};
-  let contacts=[];
-  if(p.phone)contacts.push(`<a href="tel:${esc(p.phone)}">${esc(p.phone)}</a>`);
-  if(p.email)contacts.push(`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
-  if(p.website)contacts.push(`<a href="https://${esc(p.website)}">${esc(p.website)}</a>`);
-  if(p.github)contacts.push(`<a href="https://${esc(p.github)}">${esc(p.github)}</a>`);
-  if(p.linkedin)contacts.push(`<a href="https://${esc(p.linkedin)}">${esc(p.linkedin)}</a>`);
-  if(p.location)contacts.push(esc(p.location));
-  const ch=contacts.join(' <span>•</span> ');
+function applyTemplate(data) {
+  const c = document.getElementById('content');
+  let html = '';
+  
+  const p = data.personalInfo || {};
+  const sum = data.summary ? esc(data.summary) : '';
+  const init = getInitials(p.name);
+  const name = esc(p.name);
+  const title = esc(p.title);
+  
+  let contactLinks = [];
+  if(p.location) contactLinks.push(esc(p.location));
+  if(p.phone) contactLinks.push(esc(p.phone));
+  if(p.email) contactLinks.push(esc(p.email));
+  if(p.linkedin) contactLinks.push(`linkedin.com/in/${esc(p.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//,'')).replace(/\/$/,'')}`);
+  if(p.github) contactLinks.push(`github.com/${esc(p.github.replace(/^https?:\/\/(www\.)?github\.com\//,'')).replace(/\/$/,'')}`);
 
-  let sk='';
-  if(data.skills?.length)sk=`<div class="section"><div class="section-title">Technical Skills</div><div class="skills-grid">${data.skills.map(s=>`<div class="skill-category"><strong>${esc(s.category)}:</strong> ${esc(s.items)}</div>`).join('')}</div></div>`;
+  const ex = data.experience || [];
+  const ed = data.education || [];
+  const sk = data.skills || [];
+  const pj = data.projects || [];
+  const ct = data.certifications || [];
+  const ad = data.additional || [];
 
-  let ex='';
-  if(data.experience?.length)ex=`<div class="section"><div class="section-title">Professional Experience</div>${data.experience.map(e=>`<div class="experience-item"><div class="experience-header"><div><div class="company-title">${esc(e.jobTitle)}</div><div class="position">${esc(e.company)}</div></div><div><div class="duration">${esc(e.duration)}</div><div class="location">${esc(e.location)}</div></div></div>${e.responsibilities?.length?`<ul class="responsibilities">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
+  // Reusable blocks for missing sections
+  const pjHtml = pj.map(pr => `
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">${esc(pr.name).toUpperCase()}</div>
+          <div class="exp-company">${esc(pr.tech)}</div>
+        </div>
+        ${pr.link ? `<div class="exp-date"><a href="${esc(pr.link)}">${esc(pr.link.replace(/^https?:\/\//,''))}</a></div>` : ''}
+      </div>
+      ${pr.descriptions && pr.descriptions.length ? `<ul class="exp-desc">${pr.descriptions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+    </div>`).join('');
 
-  let pj='';
-  if(data.projects?.length)pj=`<div class="section"><div class="section-title">Featured Projects</div>${data.projects.map(pr=>`<div class="project-item"><div class="project-header"><div><span class="project-title">${esc(pr.name)}</span>${pr.link?`<a href="${esc(pr.link)}" class="project-link">${esc(pr.link.replace(/^https?:\/\//,''))}</a>`:''}</div><div class="project-tech">${esc(pr.tech)}</div></div>${pr.descriptions?.length?`<ul class="project-description">${pr.descriptions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
+  const ctHtml = ct.length ? `<div class="exp-desc" style="margin-top:8px">${ct.map(cert => `• ${esc(cert)}`).join('<br>')}</div>` : '';
+  const adHtml = ad.length ? `<div class="exp-desc" style="margin-top:8px">${ad.map(a => `<strong>${esc(a.label)}:</strong> ${esc(a.text)}`).join('<br>')}</div>` : '';
 
-  let ct='';
-  if(data.certifications?.length)ct=`<div class="section"><div class="section-title">Certifications & Training</div><div class="cert-list">${data.certifications.map(c=>`<div class="cert-item">• ${esc(c)}</div>`).join('')}</div></div>`;
 
-  let ad='';
-  if(data.additional?.length)ad=`<div class="section"><div class="section-title">Additional Information</div><ul class="responsibilities">${data.additional.map(a=>`<li><strong>${esc(a.label)}:</strong> ${esc(a.text)}</li>`).join('')}</ul></div>`;
+  // Helper strings to avoid massive templating blocks
+  const exHtml = (descListFormat = false) => ex.map(e => `
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">${esc(e.jobTitle||e.degree||e.role)}</div>
+          <div class="exp-company">${esc(e.company||e.school||e.institution)}</div>
+        </div>
+        <div class="exp-date">${esc(e.duration||e.year)}</div>
+      </div>
+      ${e.responsibilities && e.responsibilities.length ? 
+        (descListFormat ? `<ul class="exp-desc">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : `<div class="exp-desc">${e.responsibilities.map(r=>esc(r)).join('. ')}</div>`)
+      : ''}
+    </div>
+  `).join('');
 
-  document.getElementById('content').innerHTML=`<div class="resume-wrapper"><div class="resume">
-    <div class="header"><div class="name">${esc(p.name)}</div>${p.title?`<div class="title">${esc(p.title)}</div>`:''}<div class="contact-info">${ch}</div></div>
-    ${data.summary?`<div class="section"><div class="section-title">Professional Summary</div><div class="summary">${esc(data.summary)}</div></div>`:''}
-    ${sk}${ex}${pj}${ct}${ad}</div></div>`;
+  // TEMPLATE 1: CLASSIC MINIMAL
+  if (currentTemplate === 'classic') {
+    const formatContact = contactLinks.join(' <span class="contact-bullet">|</span> ');
+    const skHtml = sk.map(s => `<div class="skill-item">• ${esc(s.category ? s.category+': ' : '')}${esc(s.items)}</div>`).join('');
+    
+    html = `
+      <div class="tpl-classic resume">
+        <div class="header">
+          <div>
+            <div class="name">${name}</div>
+            ${title ? `<div style="font-weight:700;font-size:12pt;margin-top:4px">${title}</div>` : ''}
+          </div>
+          <div class="contact-info">${formatContact}</div>
+        </div>
+        
+        ${sum ? `<div class="summary">${sum}</div>` : ''}
+        
+        ${sk.length ? `<div class="section-title">SKILLS <div class="section-line"></div></div><div class="skills-grid">${skHtml}</div>` : ''}
+        
+        ${ex.length ? `<div class="section-title">WORK HISTORY <div class="section-line"></div></div><div>${exHtml(true)}</div>` : ''}
+        
+        ${pj.length ? `<div class="section-title">FEATURED PROJECTS <div class="section-line"></div></div><div>${pjHtml}</div>` : ''}
+        
+        ${ed.length ? `
+          <div class="section-title">EDUCATION <div class="section-line"></div></div>
+          <div>${ed.map(e=>`
+            <div class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">${esc(e.degree)}</div>
+                  <div class="exp-company">${esc(e.school)}</div>
+                </div>
+                <div class="exp-date">${esc(e.year)}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+        ` : ''}
+        
+        ${ct.length ? `<div class="section-title">CERTIFICATIONS <div class="section-line"></div></div><div>${ctHtml}</div>` : ''}
+        ${ad.length ? `<div class="section-title">ADDITIONAL INFORMATION <div class="section-line"></div></div><div>${adHtml}</div>` : ''}
+      </div>
+    `;
+  }
+  
+  // TEMPLATE 2: MODERN SPLIT
+  else if (currentTemplate === 'modern') {
+    const contactHtml = contactLinks.map(c => `<div>${c}</div>`).join('');
+    const skHtml = sk.map(s => `<div class="skill-item">${esc(s.category ? s.category+': ' : '')}${esc(s.items)}</div>`).join('');
+    const ctHtmlModern = ct.length ? ct.map(cert => `<div class="skill-item">• ${esc(cert)}</div>`).join('') : '';
+    const adHtmlModern = ad.length ? ad.map(a => `<div class="skill-item">${esc(a.label)}: ${esc(a.text)}</div>`).join('') : '';
+
+    html = `
+      <div class="tpl-modern resume">
+        <div class="header">
+          <div class="header-left">
+            <div class="avatar">${init}</div>
+            <div>
+              <div class="name">${name}</div>
+              ${title ? `<div class="title">${title.toUpperCase()}</div>` : ''}
+            </div>
+          </div>
+          <div class="contact-info">${contactHtml}</div>
+        </div>
+        
+        ${sum ? `<div class="summary">${sum}</div>` : '<div style="height:12px;background:#f8fafc"></div>'}
+        
+        <div class="body-split">
+          <div class="col-left">
+            ${sk.length ? `<div class="section-title">Skills</div>${skHtml}` : ''}
+            ${ct.length ? `<div class="section-title" style="margin-top:24px">Certifications</div>${ctHtmlModern}` : ''}
+            ${ad.length ? `<div class="section-title" style="margin-top:24px">Additional</div>${adHtmlModern}` : ''}
+          </div>
+          <div class="col-right">
+            ${ex.length ? `<div class="section-title">Work History</div>
+            ${ex.map(e => `
+              <div class="exp-item">
+                <div class="exp-title">${esc(e.jobTitle).toUpperCase()}</div>
+                <div class="exp-meta">${esc(e.company)} | ${esc(e.duration)}</div>
+                ${e.responsibilities && e.responsibilities.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}` : ''}
+            
+            ${pj.length ? `<div class="section-title" style="margin-top:24px">Projects</div>
+            ${pj.map(p => `
+              <div class="exp-item">
+                <div class="exp-title">${esc(p.name).toUpperCase()}</div>
+                <div class="exp-meta">${esc(p.tech)}</div>
+                ${p.descriptions && p.descriptions.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${p.descriptions.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}` : ''}
+
+            ${ed.length ? `
+              <div class="section-title" style="margin-top:24px">Education</div>
+              ${ed.map(e=>`
+                <div class="exp-item">
+                  <div class="exp-title">${esc(e.degree).toUpperCase()}</div>
+                  <div class="exp-meta">${esc(e.school)} | ${esc(e.year)}</div>
+                </div>
+              `).join('')}
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  
+  // TEMPLATE 3: GREEN SIDEBAR
+  else if (currentTemplate === 'green') {
+    const contactHtml = contactLinks.map(c => `<div>${c}</div>`).join('');
+    const skHtml = sk.map(s => `<div class="skill-item">${esc(s.items)}</div>`).join('');
+    const ctHtmlGreen = ct.length ? ct.map(cert => `<div class="skill-item">• ${esc(cert)}</div>`).join('') : '';
+    const adHtmlGreen = ad.length ? ad.map(a => `<div class="skill-item">${esc(a.label)}: ${esc(a.text)}</div>`).join('') : '';
+
+    html = `
+      <div class="tpl-green resume">
+        <div class="sidebar">
+          <div class="avatar">${init}</div>
+          <div class="name">${name}</div>
+          <div class="contact-info">${contactHtml}</div>
+          
+          ${sk.length ? `<div class="sb-section-title">Skills</div>${skHtml}` : ''}
+          ${ct.length ? `<div class="sb-section-title">Certifications</div>${ctHtmlGreen}` : ''}
+          ${ad.length ? `<div class="sb-section-title">Additional Info</div>${adHtmlGreen}` : ''}
+        </div>
+        <div class="main">
+          ${sum ? `<div class="summary-text">${sum}</div>` : ''}
+          
+          ${ex.length ? `<div class="section-title">Work History</div>
+          ${ex.map(e => `
+            <div class="exp-item">
+              <div class="exp-header">
+                <div class="exp-title">${esc(e.jobTitle).toUpperCase()}</div>
+                <div class="exp-date">${esc(e.duration)}</div>
+              </div>
+              <div class="exp-company">${esc(e.company)}</div>
+              ${e.responsibilities && e.responsibilities.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}` : ''}
+          
+          ${pj.length ? `<div class="section-title" style="margin-top:32px">Featured Projects</div>
+          ${pj.map(p => `
+            <div class="exp-item">
+              <div class="exp-header">
+                <div class="exp-title">${esc(p.name).toUpperCase()}</div>
+              </div>
+              <div class="exp-company">${esc(p.tech)}</div>
+              ${p.descriptions && p.descriptions.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${p.descriptions.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}` : ''}
+
+          ${ed.length ? `
+            <div class="section-title" style="margin-top:32px">Education</div>
+            ${ed.map(e=>`
+              <div class="exp-item">
+                <div class="exp-header">
+                  <div class="exp-title">${esc(e.degree)}</div>
+                  <div class="exp-date">${esc(e.year)}</div>
+                </div>
+                <div class="exp-desc">${esc(e.school)}</div>
+              </div>
+            `).join('')}
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+  
+  // TEMPLATE 4: ORANGE HEADER
+  else if (currentTemplate === 'orange') {
+    const contactHtml = contactLinks.map(c => `<div>${c}</div>`).join('');
+    const skHtml = sk.map(s => `<div class="skill-item">${esc(s.items)}</div>`).join('');
+    const ctHtmlOrange = ct.length ? ct.map(cert => `<div class="skill-item">• ${esc(cert)}</div>`).join('') : '';
+    const adHtmlOrange = ad.length ? ad.map(a => `<div class="skill-item">${esc(a.label)}: ${esc(a.text)}</div>`).join('') : '';
+    
+    html = `
+      <div class="tpl-orange resume">
+        <div class="header">
+          <div class="header-left">
+            <div class="avatar">${init}</div>
+            <div class="name">${name}</div>
+          </div>
+          <div class="contact-info">${contactHtml}</div>
+        </div>
+        
+        <div class="body-split">
+          <div class="col-left">
+            ${sum ? `<div class="summary">${sum}</div>` : ''}
+            
+            ${ex.length ? `<div class="section-title">Work History</div>
+            ${ex.map(e => `
+              <div class="exp-item">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-title">${esc(e.jobTitle).toUpperCase()}</div>
+                    <div class="exp-meta">${esc(e.company)}</div>
+                  </div>
+                  <div class="exp-date">${esc(e.duration)}</div>
+                </div>
+                ${e.responsibilities && e.responsibilities.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}` : ''}
+            
+            ${pj.length ? `<div class="section-title" style="margin-top:24px">Featured Projects</div>
+            ${pj.map(p => `
+              <div class="exp-item">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-title">${esc(p.name).toUpperCase()}</div>
+                    <div class="exp-meta">${esc(p.tech)}</div>
+                  </div>
+                </div>
+                ${p.descriptions && p.descriptions.length ? `<ul class="exp-desc" style="margin-left: 14px; margin-top: 6px;">${p.descriptions.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+              </div>
+            `).join('')}` : ''}
+
+            ${ed.length ? `
+              <div class="section-title" style="margin-top:24px">Education</div>
+              ${ed.map(e=>`
+                <div class="exp-item">
+                  <div class="exp-header">
+                    <div>
+                      <div class="exp-title">${esc(e.degree).toUpperCase()}</div>
+                      <div class="exp-meta">${esc(e.school)}</div>
+                    </div>
+                    <div class="exp-date">${esc(e.year)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            ` : ''}
+          </div>
+          <div class="col-right">
+            ${sk.length ? `<div class="section-title" style="margin-bottom:24px;border-bottom:2px solid #cbd5e1;padding-bottom:8px">Skills</div>${skHtml}` : ''}
+            ${ct.length ? `<div class="section-title" style="margin-top:32px;margin-bottom:24px;border-bottom:2px solid #cbd5e1;padding-bottom:8px">Certifications</div>${ctHtmlOrange}` : ''}
+            ${ad.length ? `<div class="section-title" style="margin-top:32px;margin-bottom:24px;border-bottom:2px solid #cbd5e1;padding-bottom:8px">Additional</div>${adHtmlOrange}` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  
+  // TEMPLATE 5: PURPLE EXECUTIVE
+  else if (currentTemplate === 'purple') {
+    const formatContact = contactLinks.join(' <span>|</span> ');
+    const skHtml = sk.map(s => `<div class="skill-item">${esc(s.items)}</div>`).join('');
+    
+    html = `
+      <div class="tpl-purple resume">
+        <div class="header">
+          <div class="name">${name}</div>
+          <div class="contact-info">${formatContact}</div>
+          ${sum ? `<div class="summary">${sum}</div>` : ''}
+        </div>
+        
+        <div class="main-content">
+          ${sk.length ? `<div class="section-title">Skills</div><div class="skills-grid">${skHtml}</div>` : ''}
+          
+          ${ex.length ? `<div class="section-title">Work History</div>
+          ${ex.map(e => `
+            <div class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">${esc(e.jobTitle).toUpperCase()}</div>
+                  <div class="exp-meta">${esc(e.company)}</div>
+                </div>
+                <div class="exp-date">${esc(e.duration)}</div>
+              </div>
+              ${e.responsibilities ? `<ul class="exp-desc">${e.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}` : ''}
+          
+          ${pj.length ? `<div class="section-title">Featured Projects</div>
+          ${pj.map(p => `
+            <div class="exp-item" style="margin-bottom:20px">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">${esc(p.name).toUpperCase()}</div>
+                  <div class="exp-meta">${esc(p.tech)}</div>
+                </div>
+              </div>
+              ${p.descriptions ? `<ul class="exp-desc">${p.descriptions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}` : ''}
+
+          ${ed.length ? `
+            <div class="section-title" style="margin-top:24px">Education</div>
+            ${ed.map(e=>`
+              <div class="exp-item" style="margin-bottom:12px">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-title" style="color:#475569">${esc(e.degree)}</div>
+                    <div class="exp-meta" style="font-size:9.5pt">${esc(e.school)}</div>
+                  </div>
+                  <div class="exp-date">${esc(e.year)}</div>
+                </div>
+              </div>
+            `).join('')}
+          ` : ''}
+          
+          ${ct.length ? `<div class="section-title" style="margin-top:24px">Certifications</div><div>${ctHtml}</div>` : ''}
+          ${ad.length ? `<div class="section-title" style="margin-top:24px">Additional</div><div>${adHtml}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  c.innerHTML = `<div class="resume-wrapper">${html}</div>`;
 }
+
 loadResume();
 </script>
 </body>

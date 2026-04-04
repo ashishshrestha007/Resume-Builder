@@ -1,186 +1,834 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Account — ResumeForge</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;background:#ffffff}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Resume-Builder — Create Account</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.left-panel{flex:0 0 52%;background:linear-gradient(160deg,#faf5ff 0%,#f0f4ff 40%,#f5f3ff 70%,#e8ecff 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px;position:relative;overflow:hidden;border-right:1px solid #e5e7eb}
-.grid-bg{position:absolute;inset:0;background-image:radial-gradient(circle,#d1d5db 1px,transparent 1px);background-size:28px 28px;opacity:.2}
-.left-panel::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);top:-100px;left:-100px;border-radius:50%}
-.left-content{position:relative;z-index:2;max-width:460px}
-.left-logo{width:72px;height:72px;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:32px;box-shadow:0 4px 16px rgba(139,92,246,0.1),0 1px 3px rgba(0,0,0,0.06);border:1px solid #e5e7eb}
-.left-logo i{width:36px;height:36px;color:#8b5cf6}
-.left-content h1{font-size:42px;font-weight:900;color:#111827;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
-.left-content h1 span{background:linear-gradient(135deg,#8b5cf6,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.left-content>p{font-size:17px;color:#6b7280;line-height:1.7;margin-bottom:48px}
-.trust-row{display:flex;gap:32px}
-.trust-item{text-align:center}
-.trust-item .num{font-size:32px;font-weight:900;color:#111827;display:block;letter-spacing:-1px}
-.trust-item .lbl{font-size:13px;color:#9ca3af;font-weight:500;margin-top:2px}
-.testimonial{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;margin-top:40px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-.testimonial p{font-size:14px;color:#4b5563;line-height:1.6;font-style:italic;margin-bottom:12px}
-.testimonial-author{display:flex;align-items:center;gap:10px}
-.testimonial-avatar{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
-.testimonial-name{font-size:13px;font-weight:700;color:#111827}
-.testimonial-role{font-size:12px;color:#9ca3af}
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: #fafcff;
+      overflow-x: hidden;
+    }
 
-.right-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:48px;background:#ffffff;overflow-y:auto}
-.card{width:100%;max-width:440px}
-.card-top{margin-bottom:32px}
-.card-top .badge{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#2563eb;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:22px;border:1px solid #bfdbfe;letter-spacing:.3px}
-.card-top .badge i{width:14px;height:14px}
-.card-top h2{font-size:28px;font-weight:900;color:#111827;letter-spacing:-0.8px;margin-bottom:8px}
-.card-top p{font-size:15px;color:#9ca3af}
-.card-top p a{color:#6366f1;text-decoration:none;font-weight:600}
-.card-top p a:hover{color:#4f46e5}
+    /* Animated gradient mesh background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 85% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 55%),
+        radial-gradient(circle at 45% 85%, rgba(6, 182, 212, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
 
-.form-group{margin-bottom:20px}
-.form-group label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px}
-.form-group label i{width:15px;height:15px;color:#9ca3af}
-.input-wrap{position:relative}
-.input-wrap i.ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#c7c7c7;pointer-events:none;transition:color .2s}
-.form-group input{width:100%;padding:14px 16px 14px 48px;background:#fafafa;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:inherit;color:#111827;transition:all .25s;outline:none}
-.form-group input::placeholder{color:#c7c7c7}
-.form-group input:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,0.08)}
-.form-group input.err{border-color:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,0.06)}
-.form-group input.ok{border-color:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,0.06)}
-.hint{font-size:11px;color:#9ca3af;margin-top:6px;display:flex;align-items:center;gap:5px}
-.hint i{width:12px;height:12px}
+    /* main flex container */
+    .main-container {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+    }
 
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    /* ========= LEFT PANEL — advanced glassmorphism + particle effect ========= */
+    .left-panel {
+      flex: 0 0 52%;
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 250, 255, 0.98) 100%);
+      border-right: 1px solid rgba(203, 213, 225, 0.35);
+    }
 
-.pw-meter{display:flex;gap:3px;margin-top:8px}
-.pw-bar{height:4px;flex:1;border-radius:2px;background:#e5e7eb;transition:all .3s}
-.pw-label{font-size:11px;margin-top:5px;font-weight:600;color:#9ca3af;transition:color .3s}
+    /* animated particles (floating micro elements) */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-.btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
-.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 16px rgba(99,102,241,0.25)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,0.35)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-.btn i{width:18px;height:18px}
-.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
+    .particle {
+      position: absolute;
+      background: rgba(99, 102, 241, 0.2);
+      border-radius: 50%;
+      filter: blur(3px);
+      animation: floatParticle 12s infinite alternate ease-in-out;
+    }
 
-#toast-container{position:fixed;top:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:12px;pointer-events:none}
-.toast{padding:16px 22px;border-radius:14px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:12px;animation:slideIn .45s cubic-bezier(.16,1,.3,1);min-width:320px;pointer-events:auto;cursor:pointer}
-.toast-success{background:#fff;color:#065f46;border:1px solid #a7f3d0;box-shadow:0 10px 40px rgba(5,150,105,0.12)}
-.toast-error{background:#fff;color:#991b1b;border:1px solid #fecaca;box-shadow:0 10px 40px rgba(239,68,68,0.12)}
-.toast-hide{animation:slideOut .3s ease forwards}
-.toast i{width:20px;height:20px;flex-shrink:0}
-.toast-success i{color:#059669}.toast-error i{color:#dc2626}
-@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes slideOut{to{transform:translateX(120%);opacity:0}}
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.3;
+      }
 
-@media(max-width:1000px){.left-panel{display:none}.right-panel{padding:28px 20px}.form-row{grid-template-columns:1fr}}
-</style>
+      100% {
+        transform: translateY(-60px) translateX(40px) scale(1.2);
+        opacity: 0.7;
+      }
+    }
+
+    .left-content {
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      width: 100%;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-3d {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(145deg, #ffffff, #f3f4ff);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 35px -12px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .logo-icon i {
+      width: 34px;
+      height: 34px;
+      color: #4f46e5;
+      stroke-width: 1.5;
+    }
+
+    .logo-text h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #1e293b, #4f46e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text p {
+      font-size: 12px;
+      color: #6c86a3;
+      font-weight: 500;
+    }
+
+    .left-content h1 {
+      font-size: 56px;
+      font-weight: 800;
+      color: #0b1120;
+      letter-spacing: -2.5px;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, #4f46e5, #c084fc, #6366f1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 56px;
+      font-weight: 500;
+      border-left: 3px solid #818cf8;
+      padding-left: 20px;
+    }
+
+    .stats-modern {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-cell .stat-number { font-size: 34px; font-weight: 800; color: #0f172a; letter-spacing: -1px; line-height: 1; }
+    .stat-cell .stat-label { font-size: 13px; color: #6c86a3; font-weight: 500; margin-top: 6px; }
+
+    /* ========= RIGHT PANEL — floating card + dynamic input effects ========= */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: transparent;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border-radius: 56px;
+      padding: 44px 40px;
+      box-shadow: 0 35px 68px -24px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s;
+      animation: cardFloat 0.7s ease-out;
+    }
+
+    @keyframes cardFloat {
+      0% {
+        opacity: 0;
+        transform: scale(0.97) translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .badge-modern {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #eef2ff;
+      border-radius: 60px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4f46e5;
+      margin-bottom: 28px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .glass-card h2 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      color: #0b1120;
+      margin-bottom: 12px;
+    }
+
+    .sub-message {
+      font-size: 15px;
+      color: #5b6e8c;
+      margin-bottom: 32px;
+    }
+
+    .sub-message a {
+      color: #4f46e5;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 1.5px dashed #a5b4fc;
+    }
+
+    .sub-message a:hover {
+      color: #6366f1;
+      border-bottom-style: solid;
+    }
+
+    /* modern input groups */
+    .input-group-modern {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .input-group-modern label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 16px 18px 16px 52px;
+      background: #ffffff;
+      border: 1.5px solid #e2edf2;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      transition: all 0.25s;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .input-wrapper input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.12);
+    }
+    
+    .input-wrapper input.valid-input { border-color: #10B981; }
+    .input-wrapper input.error-input { border-color: #EF4444; background: #fef2f2; }
+
+    .hint-text {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+      padding-left: 12px;
+    }
+    .hint-text svg { width: 14px; height: 14px; }
+    .hint-text.error { color: #EF4444; }
+    .hint-text.success { color: #10B981; }
+
+    .password-strength {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .strength-bar { height: 4px; flex: 1; background-color: #e2e8f0; border-radius: 4px; transition: background-color 0.2s; }
+
+
+    /* button with ripple & loading */
+    .btn-advanced {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(95deg, #4f46e5, #7c3aed);
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -12px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-advanced:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 32px -12px #4f46e5;
+    }
+
+    .btn-advanced:active {
+      transform: scale(0.98);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(6);
+        opacity: 0;
+      }
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spinSpin 0.7s linear infinite;
+    }
+
+    @keyframes spinSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* toast with elegance */
+    #toast-container {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .toast-x {
+      padding: 16px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid;
+      box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.2);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: toastSlide 0.4s ease;
+    }
+
+    .toast-success-x {
+      border-color: #86efac;
+      color: #166534;
+      background: #f0fdf4;
+    }
+
+    .toast-error-x {
+      border-color: #fecaca;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    @keyframes toastSlide {
+      from {
+        transform: translateX(120%) scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* responsive touch */
+    @media (max-height: 900px) {
+      .left-panel { padding: 40px; }
+      .logo-3d { margin-bottom: 24px; }
+      .left-content h1 { font-size: 40px; margin-bottom: 12px; }
+      .hero-desc { margin-bottom: 24px; font-size: 15px; }
+      .stats-modern { margin-bottom: 20px; }
+      .right-panel { padding: 16px; }
+      .glass-card { padding: 28px 24px; border-radius: 40px; }
+      .badge-modern { margin-bottom: 12px; }
+      .glass-card h2 { font-size: 28px; margin-bottom: 8px; }
+      .sub-message { margin-bottom: 20px; font-size: 14px; }
+      .input-group-modern { margin-bottom: 14px; }
+      .input-group-modern label { margin-bottom: 4px; font-size: 12px; }
+      .input-wrapper input { padding: 12px 16px 12px 46px; font-size: 14px; }
+      .password-strength { margin-top: 6px; }
+      .btn-advanced { padding: 12px; margin-top: 4px; font-size: 14px; }
+    }
+
+    @media (max-height: 750px) {
+      .left-panel { padding: 20px; }
+      .logo-3d { margin-bottom: 16px; }
+      .logo-icon { width: 44px; height: 44px; }
+      .left-content h1 { font-size: 32px; margin-bottom: 8px; line-height: 1.1; }
+      .hero-desc { margin-bottom: 16px; font-size: 13px; line-height: 1.4; }
+      .stats-modern { gap: 16px; margin-bottom: 16px; }
+      .stat-cell .stat-number { font-size: 24px; }
+      .stat-cell .stat-label { font-size: 11px; }
+      
+      .right-panel { padding: 10px; }
+      .glass-card { padding: 20px 20px; border-radius: 30px; }
+      .badge-modern { margin-bottom: 8px; padding: 4px 12px; font-size: 11px; }
+      .glass-card h2 { font-size: 24px; margin-bottom: 4px; }
+      .sub-message { margin-bottom: 12px; font-size: 12px; }
+      .input-group-modern { margin-bottom: 10px; }
+      .input-group-modern label { font-size: 11px; margin-bottom: 4px; }
+      .input-wrapper input { padding: 10px 12px 10px 40px; font-size: 13px; }
+      .hint-text { margin-top: 4px; font-size: 10px; }
+      .password-strength { margin-top: 4px; }
+      .btn-advanced { padding: 10px; font-size: 13px; }
+    }
+
+    @media (max-width: 1000px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .left-panel {
+        flex: none;
+        width: 100%;
+        padding: 40px 24px;
+        border-right: none;
+        border-bottom: 1px solid rgba(203, 213, 225, 0.35);
+      }
+      
+      .left-content h1 {
+        font-size: 40px;
+      }
+
+      .right-panel {
+        flex: none;
+        width: 100%;
+        padding: 40px 24px;
+        align-items: flex-start;
+      }
+
+      .glass-card {
+        padding: 36px 24px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .left-content h1 {
+        font-size: 32px;
+      }
+      .logo-3d {
+        margin-bottom: 32px;
+      }
+      .hero-desc {
+        font-size: 16px;
+        margin-bottom: 32px;
+      }
+      .stats-modern { gap: 16px; }
+      .stat-cell .stat-number { font-size: 24px; }
+      .glass-card h2 {
+        font-size: 28px;
+      }
+      .btn-advanced {
+        padding: 14px;
+        font-size: 15px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="left-panel">
-  <div class="grid-bg"></div>
-  <div class="left-content">
-    <div class="left-logo"><i data-lucide="file-text"></i></div>
-    <h1>Start your <span>career journey</span> today.</h1>
-    <p>Join thousands of professionals who create standout resumes that land interviews.</p>
-    <div class="trust-row">
-      <div class="trust-item"><span class="num">10K+</span><span class="lbl">Happy Users</span></div>
-      <div class="trust-item"><span class="num">50K+</span><span class="lbl">Resumes Built</span></div>
-      <div class="trust-item"><span class="num">99%</span><span class="lbl">Satisfaction</span></div>
+  <div class="mesh-bg"></div>
+  <div class="main-container">
+    <!-- LEFT SIDE with particles -->
+    <div class="left-panel">
+      <div class="particles" id="particlesContainer"></div>
+      <div class="left-content">
+        <div class="logo-3d">
+          <div class="logo-icon"><i data-lucide="scroll-text"></i></div>
+          <div class="logo-text">
+            <h2>Resume-Builder</h2>
+            <p>AI career architect</p>
+          </div>
+        </div>
+        <h1>Unlock your <span class="gradient-text">professional story</span></h1>
+        <div class="hero-desc">Join the next generation of job seekers — ATS-optimized resumes, real-time insights, and unlimited possibilities.</div>
+        
+        <div class="stats-modern">
+          <div class="stat-cell"><div class="stat-number">15K+</div><div class="stat-label">Active users</div></div>
+          <div class="stat-cell"><div class="stat-number">72K+</div><div class="stat-label">Resumes created</div></div>
+          <div class="stat-cell"><div class="stat-number">94%</div><div class="stat-label">Interview rate</div></div>
+        </div>
+      </div>
     </div>
-    <div class="testimonial">
-      <p>"ResumeForge helped me create a professional resume in under 10 minutes. I landed 3 interviews in the first week!"</p>
-      <div class="testimonial-author">
-        <div class="testimonial-avatar">SK</div>
-        <div><div class="testimonial-name">Sarah K.</div><div class="testimonial-role">Software Engineer</div></div>
+
+    <!-- RIGHT PANEL: register form -->
+    <div class="right-panel">
+      <div class="glass-card">
+        <div class="badge-modern"><i data-lucide="sparkles"></i> Secure Registration</div>
+        <h2>Create account</h2>
+        <div class="sub-message">Already a member? <a href="/">Sign in →</a></div>
+
+        <form id="registerForm" novalidate>
+          <div class="input-group-modern">
+            <label><i data-lucide="user"></i> Full name</label>
+            <div class="input-wrapper">
+              <input type="text" id="fullName" placeholder="e.g., Michael Chen" autocomplete="name">
+            </div>
+            <div class="hint-text"><i data-lucide="info"></i> Only letters and spaces (real name)</div>
+          </div>
+
+          <div class="input-group-modern">
+            <label><i data-lucide="mail"></i> Email address</label>
+            <div class="input-wrapper">
+              <input type="email" id="email" placeholder="alex@resumebuilder.com" autocomplete="email" spellcheck="false">
+            </div>
+            <div class="hint-text"><i data-lucide="check-circle-2"></i> Only @gmail.com or @yahoo.com allowed</div>
+          </div>
+
+          <div class="input-group-modern">
+            <label><i data-lucide="lock"></i> Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" placeholder="••••••••">
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar" id="strength1"></div>
+              <div class="strength-bar" id="strength2"></div>
+              <div class="strength-bar" id="strength3"></div>
+            </div>
+            <div class="hint-text" id="pwHint">Uppercase, number, & at least 6 characters</div>
+          </div>
+
+          <div class="input-group-modern">
+            <label><i data-lucide="lock-keyhole"></i> Confirm password</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Re-enter password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-advanced" id="submitBtn">
+            <i data-lucide="user-plus"></i> Get Started
+          </button>
+        </form>
       </div>
     </div>
   </div>
-</div>
-<div class="right-panel">
-  <div class="card">
-    <div class="card-top">
-      <div class="badge"><i data-lucide="zap"></i> Get started free</div>
-      <h2>Create your account</h2>
-      <p>Already have one? <a href="/">Sign in →</a></p>
-    </div>
-    <form id="registerForm">
-      <div class="form-group">
-        <label><i data-lucide="user"></i> Full Name</label>
-        <div class="input-wrap"><input type="text" id="fullName" placeholder="John Doe" required><i data-lucide="user" class="ico"></i></div>
-      </div>
-      <div class="form-group">
-        <label><i data-lucide="mail"></i> Email Address</label>
-        <div class="input-wrap"><input type="email" id="email" placeholder="you@company.com" required><i data-lucide="mail" class="ico"></i></div>
-        <div class="hint"><i data-lucide="info"></i> Use a real email address — fakes will be rejected</div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label><i data-lucide="lock"></i> Password</label>
-          <div class="input-wrap"><input type="password" id="password" placeholder="Min 6 chars" required><i data-lucide="lock" class="ico"></i></div>
-          <div class="pw-meter"><div class="pw-bar" id="b1"></div><div class="pw-bar" id="b2"></div><div class="pw-bar" id="b3"></div><div class="pw-bar" id="b4"></div></div>
-          <div class="pw-label" id="pwLabel"></div>
-        </div>
-        <div class="form-group">
-          <label><i data-lucide="lock-keyhole"></i> Confirm</label>
-          <div class="input-wrap"><input type="password" id="confirmPassword" placeholder="Re-enter" required><i data-lucide="lock-keyhole" class="ico"></i></div>
-        </div>
-      </div>
-      <button type="submit" class="btn btn-primary" id="submitBtn"><i data-lucide="user-plus"></i> Create Account</button>
-    </form>
-  </div>
-</div>
-<div id="toast-container"></div>
-<script>
-lucide.createIcons();
-function showToast(msg,type='error'){
-  const c=document.getElementById('toast-container'),t=document.createElement('div');
-  t.className='toast toast-'+type;
-  t.innerHTML=`<i data-lucide="${type==='success'?'check-circle-2':'alert-circle'}"></i><span>${msg}</span>`;
-  c.appendChild(t);lucide.createIcons();
-  t.onclick=()=>{t.classList.add('toast-hide');setTimeout(()=>t.remove(),300)};
-  setTimeout(()=>{if(t.parentNode){t.classList.add('toast-hide');setTimeout(()=>t.remove(),300)}},4000);
-}
-function setLoad(btn,l){
-  if(l){btn.disabled=true;btn.dataset.o=btn.innerHTML;btn.innerHTML='<span class="spinner"></span> Creating...';}
-  else{btn.disabled=false;btn.innerHTML=btn.dataset.o;lucide.createIcons();}
-}
-document.getElementById('password').addEventListener('input',function(){
-  const v=this.value;let s=0;
-  if(v.length>=6)s++;if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
-  const cols=['#ef4444','#f59e0b','#3b82f6','#10b981'],labs=['Weak','Fair','Good','Strong'];
-  for(let i=1;i<=4;i++){document.getElementById('b'+i).style.background=i<=s?cols[s-1]:'#e5e7eb'}
-  const pl=document.getElementById('pwLabel');pl.textContent=s>0?labs[s-1]:'';pl.style.color=s>0?cols[s-1]:'#9ca3af';
-});
-document.getElementById('email').addEventListener('blur',function(){
-  const v=this.value.trim();if(!v)return this.classList.remove('err','ok');
-  const re=/^[a-zA-Z][a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if(!re.test(v)||/^\d+$/.test(v.split('@')[0])){this.classList.add('err');this.classList.remove('ok');}
-  else{this.classList.add('ok');this.classList.remove('err');}
-});
-document.getElementById('registerForm').addEventListener('submit',async e=>{
-  e.preventDefault();const btn=document.getElementById('submitBtn');
-  const fullName=document.getElementById('fullName').value.trim(),email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value,confirmPassword=document.getElementById('confirmPassword').value;
-  if(!fullName||!email||!password||!confirmPassword){showToast('All fields are required');return;}
-  if(fullName.length<2){showToast('Name must be at least 2 characters');return;}
-  const re=/^[a-zA-Z][a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if(!re.test(email)){showToast('Please enter a valid email address');return;}
-  if(/^\d+$/.test(email.split('@')[0])){showToast('Please use a real email address');return;}
-  if(password.length<6){showToast('Password must be at least 6 characters');return;}
-  if(password!==confirmPassword){showToast('Passwords do not match');return;}
-  setLoad(btn,true);
-  try{
-    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName,email,password,confirmPassword})});
-    const d=await r.json();
-    if(d.success){showToast(d.message,'success');setTimeout(()=>window.location.href='/',1200);}
-    else{showToast(d.error);setLoad(btn,false);}
-  }catch(e){showToast('Network error');setLoad(btn,false);}
-});
-</script>
+  <div id="toast-container"></div>
+
+  <script>
+    // Helper: lucide icons refresh
+    function refreshIcons() { if (typeof lucide !== 'undefined') lucide.createIcons(); }
+
+    // Toast system
+    function showToast(msg, type = 'error') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast-x toast-${type}-x`;
+      const iconName = type === 'success' ? 'check-circle-2' : 'alert-circle';
+      toast.innerHTML = `<i data-lucide="${iconName}" style="width:20px;height:20px;"></i><span>${msg}</span>`;
+      container.appendChild(toast);
+      refreshIcons();
+      const dismiss = () => {
+        toast.style.animation = 'toastSlide 0.2s reverse';
+        setTimeout(() => toast.remove(), 300);
+      };
+      toast.onclick = dismiss;
+      setTimeout(dismiss, 4500);
+    }
+
+    // Ripple effect
+    function createRipple(event, btn) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    // Particle generation on left panel (advanced dynamic)
+    function generateParticles() {
+      const container = document.getElementById('particlesContainer');
+      if (!container) return;
+      for (let i = 0; i < 36; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.floor(Math.random() * 40 + 10);
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 18 + 8}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particle.style.background = `rgba(99, 102, 241, ${Math.random() * 0.2 + 0.05})`;
+        container.appendChild(particle);
+      }
+    }
+    generateParticles();
+
+    // Loading state
+    function setLoading(btn, isLoading) {
+      if (isLoading) {
+        btn.disabled = true;
+        btn.dataset.original = btn.innerHTML;
+        btn.innerHTML = '<span class="spinner"></span> Creating account...';
+      } else {
+        btn.disabled = false;
+        if (btn.dataset.original) {
+          btn.innerHTML = btn.dataset.original;
+          refreshIcons();
+        }
+      }
+    }
+
+    // Strict validation helpers from old register
+    function isValidName(name) {
+      const nameRegex = /^[A-Za-z\s]{2,50}$/;
+      return nameRegex.test(name.trim()) && name.trim().split(/\s+/).length >= 1 && !/[0-9!@#$%^&*()_+={}\[\]|\\:;"'<>,.?/~`]/.test(name);
+    }
+
+    function isValidEmailDomain(email) {
+      const lowerEmail = email.toLowerCase();
+      return lowerEmail.endsWith('@gmail.com') || lowerEmail.endsWith('@yahoo.com');
+    }
+
+    function isValidPasswordComplexity(pw) {
+      const hasUpper = /[A-Z]/.test(pw);
+      const hasNumber = /[0-9]/.test(pw);
+      const hasLength = pw.length >= 6;
+      return { valid: hasUpper && hasNumber && hasLength, hasUpper, hasNumber, hasLength };
+    }
+
+    // Live UI Binding
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const pwHintSpan = document.getElementById('pwHint');
+    const bars = [document.getElementById('strength1'), document.getElementById('strength2'), document.getElementById('strength3')];
+
+    fullNameInput.addEventListener('input', () => {
+      const name = fullNameInput.value;
+      if (name.length === 0) { fullNameInput.className = ''; return; }
+      fullNameInput.className = isValidName(name) ? 'valid-input' : 'error-input';
+    });
+
+    emailInput.addEventListener('input', () => {
+      const email = emailInput.value.trim();
+      if (email === '') { emailInput.className = ''; return; }
+      const domainOk = isValidEmailDomain(email);
+      const formatOk = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email);
+      emailInput.className = domainOk && formatOk ? 'valid-input' : 'error-input';
+    });
+
+    function updatePasswordUI() {
+      const pw = passwordInput.value;
+      const { valid, hasUpper, hasNumber, hasLength } = isValidPasswordComplexity(pw);
+      
+      let score = 0;
+      if (hasLength) score++;
+      if (hasUpper) score++;
+      if (hasNumber) score++;
+      
+      bars.forEach((bar, idx) => {
+        bar.style.backgroundColor = (idx < score) ? '#10B981' : '#e2e8f0';
+      });
+
+      if (!pw) {
+        pwHintSpan.textContent = 'Uppercase, number, & at least 6 characters';
+        pwHintSpan.className = 'hint-text';
+      } else if (valid) {
+        pwHintSpan.textContent = 'Strong password criteria met';
+        pwHintSpan.className = 'hint-text success';
+      } else {
+        let missing = [];
+        if (!hasLength) missing.push('6+ chars');
+        if (!hasUpper) missing.push('uppercase');
+        if (!hasNumber) missing.push('number');
+        pwHintSpan.textContent = `Missing: ${missing.join(', ')}`;
+        pwHintSpan.className = 'hint-text error';
+      }
+    }
+
+    function updateConfirmUI() {
+      const pw = passwordInput.value;
+      const confirm = confirmInput.value;
+      if (confirm === '') { confirmInput.className = ''; return; }
+      
+      confirmInput.className = pw === confirm && isValidPasswordComplexity(pw).valid ? 'valid-input' : 'error-input';
+    }
+
+    passwordInput.addEventListener('input', () => { updatePasswordUI(); updateConfirmUI(); });
+    confirmInput.addEventListener('input', updateConfirmUI);
+
+    // Submission
+    const form = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = fullNameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      const confirm = confirmInput.value;
+
+      if (!fullName || !isValidName(fullName) || fullName.split(/\s+/).length < 2) {
+        showToast('Please provide your full real name.', 'error'); return;
+      }
+      if (!email || !isValidEmailDomain(email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('A valid @gmail.com or @yahoo.com address is required.', 'error'); return;
+      }
+      if (!password || !isValidPasswordComplexity(password).valid) {
+        showToast('Password does not meet the secure complexity requirements.', 'error'); return;
+      }
+      if (password !== confirm) {
+        showToast('Passwords do not match.', 'error'); return;
+      }
+
+      setLoading(submitBtn, true);
+      
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, email, password, confirmPassword: confirm })
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+          showToast('Registration successful! Redirecting...', 'success');
+          setTimeout(() => { window.location.href = '/'; }, 1000);
+        } else {
+          showToast(data.error || 'Registration failed.', 'error');
+          setLoading(submitBtn, false);
+          
+          const card = document.querySelector('.glass-card');
+          card.style.animation = 'shakeCard 0.4s ease';
+          setTimeout(() => { card.style.animation = ''; }, 500);
+          const styleShake = document.createElement('style');
+          styleShake.textContent = `@keyframes shakeCard { 0% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } 100% { transform: translateX(0); } }`;
+          if (!document.querySelector('#shakeStyle')) document.head.appendChild(styleShake);
+        }
+      } catch (err) {
+        showToast('Network error during registration.', 'error');
+        setLoading(submitBtn, false);
+      }
+    });
+
+    // floating label micro-animation / additional polish
+    const allInputs = document.querySelectorAll('.input-wrapper input');
+    allInputs.forEach(inp => {
+      inp.addEventListener('focus', () => {
+        inp.parentElement.style.transform = 'scale(1.01)';
+        inp.parentElement.style.transition = '0.15s';
+      });
+      inp.addEventListener('blur', () => {
+        inp.parentElement.style.transform = 'scale(1)';
+      });
+    });
+
+    refreshIcons();
+  </script>
 </body>
+
 </html>
