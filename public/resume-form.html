@@ -414,7 +414,7 @@ async function saveResume(){
     const url=editId?'/api/resumes/'+editId:'/api/resumes',method=editId?'PUT':'POST';
     const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify({title,data})});
     const d=await r.json();
-    if(d.success){showToast(d.message,'success');if(!editId)setTimeout(()=>location.href='/dashboard',900)}else showToast(d.error);
+    if(d.success){showToast(d.message,'success');setTimeout(()=>location.href='/resume-view/'+(editId?editId:d.id),900)}else showToast(d.error);
   }catch(e){showToast('Save failed')}
   btn.disabled=false;btn.innerHTML='<i data-lucide="save"></i> Save Resume';ic();
 }
